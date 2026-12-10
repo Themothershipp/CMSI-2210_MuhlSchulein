@@ -1,7 +1,7 @@
 Filename: findGCDfunc.nasm
-;     to assemble:         nasm -f macho64 findGCD.nasm
-;     to link using gcc:   gcc driver.c findGCD.o -o findGCD
-;     to run on macOS:     ./findGCD
+;     to assemble:         nasm -f macho64 findGCDfunc.nasm
+;     to link using gcc:   gcc gcdFinder.c findGCDfunc.o -o gcdFinder
+;     to run on macOS:     ./gcdFinder
 
         global  _findGCD
         default rel
@@ -12,9 +12,9 @@ _findGCD:
         mov     rcx, rsi
 
 gcdLoop:
-        test    rcx, rcx
-        jz      gcdDone
-        xor     rdx, rdx
+        cmp     rcx, 0
+        je      gcdDone
+        mov     rdx, 0
         div     rcx
         mov     rax, rcx
         mov     rcx, rdx

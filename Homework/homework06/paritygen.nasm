@@ -1,6 +1,6 @@
-Fliename: paritygen.nasm
+Filename: paritygen.nasm
 ;     to assemble:         nasm -f macho64 paritygen.nasm
-;     to link using gcc:   gcc paritygen.o -o paritygen
+;     to link using gcc:   gcc driver.c paritygen.o -o paritygen
 ;     to run on macOS:     ./paritygen
 
         global  _paritygen
@@ -11,24 +11,28 @@ Fliename: paritygen.nasm
 _paritygen:
         push    rbx
         movzx   eax, dil
-        xor     ecx, ecx
+        mov     ecx, 0
+        mov     ebx, 2
 
 countLoop:
-        test    eax, eax
-        jz      counted
-        mov     edx, eax
-        and     edx, 1
+        cmp     eax, 0
+        je      counted
+        mov     edx, 0
+        div     ebx
         add     ecx, edx
-        shr     eax, 1
         jmp     countLoop
 
 counted:
-        and     ecx, 1
-        xor     ecx, 1
-        mov     esi, ecx
+        mov     eax, ecx
+        mov     edx, 0
+        div     ebx
+
+        mov     esi, 1
+        sub     esi, edx
         lea     rdi, [format]
-        xor     rax, rax
+        mov     rax, 0
         call    _printf
+
         pop     rbx
         ret
 

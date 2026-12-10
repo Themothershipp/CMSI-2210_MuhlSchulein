@@ -15,16 +15,16 @@ _main:
         lea     rdi, [scanFormat]
         lea     rsi, [a]
         lea     rdx, [b]
-        xor     rax, rax
+        mov     rax, 0
         call    _scanf
 
         mov     rax, [a]
         mov     rbx, [b]
 
 gcdLoop:
-        test    rbx, rbx
-        jz      gcdDone
-        xor     rdx, rdx
+        cmp     rbx, 0
+        je      gcdDone
+        mov     rdx, 0
         div     rbx
         mov     rax, rbx
         mov     rbx, rdx
@@ -33,15 +33,15 @@ gcdLoop:
 gcdDone:
         lea     rdi, [outFormat]
         mov     rsi, rax
-        xor     rax, rax
+        mov     rax, 0
         call    _printf
 
         pop     rbx
-        xor     eax, eax
+        mov     rax, 0
         ret
 
         section .data
-a:          dq  0
-b:          dq  0
-scanFormat: db  "%lu %lu", 0
-outFormat:  db  "%lu", 10, 0
+a:          dq      0
+b:          dq      0
+scanFormat: db      "%lu %lu", 0
+outFormat:  db      "%lu", 10, 0
