@@ -1,4 +1,4 @@
-Filename: paritygen.nasm
+; Filename: paritygen.nasm
 ;     to assemble:         nasm -f macho64 paritygen.nasm
 
         global  _paritygen

@@ -1,4 +1,4 @@
-Filename: findGCD.nasm
+; Filename: findGCD.nasm
 ;     to assemble:         nasm -f macho64 findGCD.nasm
 ;     to link using gcc:   gcc findGCD.o -o findGCD
 ;     to run on macOS:     ./findGCD

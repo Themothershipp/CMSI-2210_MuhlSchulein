@@ -1,4 +1,4 @@
-Filename: findGCDfunc.nasm
+; Filename: findGCDfunc.nasm
 ;     to assemble:         nasm -f macho64 findGCDfunc.nasm
 ;     to link using gcc:   gcc gcdFinder.c findGCDfunc.o -o gcdFinder
 ;     to run on macOS:     ./gcdFinder
