@@ -1,25 +1,47 @@
-; example program (NOT FINISHED CODE)
-section .data
-    hello db 'Hello, Linux TLDR!',0
+Filename: findGCD.nasm
+;     to assemble:         nasm -f macho64 findGCD.nasm
+;     to link using gcc:   gcc findGCD.o -o findGCD
+;     to run on macOS:     ./findGCD
 
-section .text
-    global _start
+        global  _main
+        extern  _scanf
+        extern  _printf
+        default rel
 
-_start:
-    mov eax, 4
-    mov ebx, 1
-    mov ecx, hello
-    mov edx, 17
-    int 0x80
+        section .text
+_main:
+        push    rbx
 
-    mov eax, 4
-    mov ebx, 1
-    mov ecx, newline
-    mov edx, 1
-    int 0x80
+        lea     rdi, [scanFormat]
+        lea     rsi, [a]
+        lea     rdx, [b]
+        xor     rax, rax
+        call    _scanf
 
-    mov eax, 1
-    int 0x80
+        mov     rax, [a]
+        mov     rbx, [b]
 
-section .data
-    newline db 10
+gcdLoop:
+        test    rbx, rbx
+        jz      gcdDone
+        xor     rdx, rdx
+        div     rbx
+        mov     rax, rbx
+        mov     rbx, rdx
+        jmp     gcdLoop
+
+gcdDone:
+        lea     rdi, [outFormat]
+        mov     rsi, rax
+        xor     rax, rax
+        call    _printf
+
+        pop     rbx
+        xor     eax, eax
+        ret
+
+        section .data
+a:          dq  0
+b:          dq  0
+scanFormat: db  "%lu %lu", 0
+outFormat:  db  "%lu", 10, 0
