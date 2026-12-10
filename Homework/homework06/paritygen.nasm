@@ -1,7 +1,5 @@
 Filename: paritygen.nasm
 ;     to assemble:         nasm -f macho64 paritygen.nasm
-;     to link using gcc:   gcc driver.c paritygen.o -o paritygen
-;     to run on macOS:     ./paritygen
 
         global  _paritygen
         extern  _printf
